@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import type { Metadata } from "next";
 import {
   Terminal,
   Cpu,
@@ -12,18 +13,9 @@ import {
   Mail,
   Linkedin,
   ChevronDown,
+  Download,
 } from "lucide-react";
 
-// --- YOUR DATA HERE ---
-// PongGame: Online Ping-Pong Game featuring login, authentication, dashboard, AI opponent, user management, and live chat.
-// Sentiment Analysis on COVID-19 Vaccine Tweets: Analyzed public opinions using NLP techniques with spaCy.
-// Image Recognition and Classification: Built a CNN model using TensorFlow for image classification tasks.
-// Dockerized System Architecture: using Docker Compose with Nginx, WordPress, and MariaDB.
-// mini UNIX shell in C supporting pipes, redirections, and signals.
-// Global Temperature & Precipitation Trends: Processed large climate datasets with Hadoop, HDFS, and MapReduce.
-// School management application: using Java, javaFx, XML, and SQL.
-// Multithreading and Synchronization implemented the Dining Philosophers problem using threads and mutexes for synchronization.
-// All 42 common Core Projects.
 const DATA = {
   name: "SOEL-BOU",
   title: "Full‑Stack Developer & AI Student",
@@ -35,7 +27,8 @@ Passionate about building modern web apps, solving problems, and creating clean 
       degree: "Common Core level : 11,43",
       school: "1337 Coding School Khouribga",
       year: "2025",
-      details: "Focus on low-level programming, Unix, algorithms, full-stack web dev, and DevOps",
+      details:
+        "Focus on low-level programming, Unix, algorithms, full-stack web dev, and DevOps",
     },
     {
       degree: "Excellence Bachelor's Degree",
@@ -53,7 +46,8 @@ Passionate about building modern web apps, solving problems, and creating clean 
       degree: "Master and RNCP7 ...",
       school: "University Multidisciplinary Faculty of Khouribga & 1337",
       year: "on going...",
-      details: "Advanced AI, machine learning, deep learning, big data, and industry-level project management (RNCP7)",
+      details:
+        "Advanced AI, machine learning, deep learning, big data, and industry-level project management (RNCP7)",
     },
   ],
   experience: [
@@ -62,7 +56,14 @@ Passionate about building modern web apps, solving problems, and creating clean 
       company: "OUM EL QOURA",
       duration: "2023 - 2023",
       description:
-        "Built scalable microservices in Node.js/TypeScript. Integrated predictive analytics dashboards for client data.",
+        "Built a showcase website for a private school (Soroban program) with student management system.",
+    },
+    {
+      role: "Web Development & E-commerce Manager",
+      company: "CAWNI",
+      duration: "2023 - 2025",
+      description:
+        "Developed and maintained a commercial website, managed digital marketing strategies, and improved online visibility.",
     },
   ],
   projects: [
@@ -82,7 +83,7 @@ Passionate about building modern web apps, solving problems, and creating clean 
       title: "School Management App",
       tech: ["Java", "JavaFX", "XML", "SQL"],
       desc: "Full school management desktop application.",
-      link: "#",
+      link: "#https://github.com/soufianbouazzaoui03/EST-LAAYOUNE-School-Management-App",
     },
     {
       title: "Vaccine Tweets Sentiment Analysis",
@@ -100,31 +101,37 @@ Passionate about building modern web apps, solving problems, and creating clean 
       title: "Dockerized System Architecture",
       tech: ["Docker", "Nginx", "WordPress", "MariaDB"],
       desc: "Multi-container architecture using Docker Compose.",
-      link: "#",
+      link: "https://github.com/soufianbouazzaoui03/Dockerized-System-Architecture-inception42",
+    },
+    {
+      title: "IRC-server",
+      tech: ["C++", "sockets", "poll", "UNIX"],
+      desc: "Implemented an IRC server with user authentication and channel management and commands.",
+      link: "https://github.com/soufianbouazzaoui03/IRC-SERV",
     },
     {
       title: "Mini UNIX Shell",
       tech: ["C", "UNIX"],
       desc: "Shell supporting pipes, redirections, and signals.",
-      link: "#",
+      link: "https://github.com/soufianbouazzaoui03/Mini-UNIX-Shell-minishell-",
     },
     {
       title: "Global Temperature & Precipitation Trends",
-      tech: ["Hadoop", "HDFS", "MapReduce"],
+      tech: ["Hadoop", "HDFS", "MapReduce", "java", "flask", "shell"],
       desc: "Processed climate datasets using big data tools.",
-      link: "#",
+      link: "https://github.com/soufianbouazzaoui03/HADOOP-Global-Temperature-Precipitation-Trends",
     },
     {
       title: "Dining Philosophers",
       tech: ["C", "Threads", "Mutexes"],
       desc: "Simulation using multithreading and synchronization.",
-      link: "#",
+      link: "https://github.com/soufianbouazzaoui03/Dining-Philosophers-in-c",
     },
     {
       title: "42 Common Core Projects",
       tech: ["C", "C++", "Algorithms", "UNIX"],
       desc: "All projects completed from the 42 curriculum.",
-      link: "#",
+      link: "https://github.com/soufianbouazzaoui03",
     },
   ],
 };
@@ -151,7 +158,7 @@ export default function Portfolio() {
             <span>SOEL/BOU</span>
           </div>
           <div className="hidden md:flex gap-8 text-sm font-medium">
-            {["Home", "Experience", "Projects", "Education"].map((item) => (
+            {["Home", "Education", "Experience", "Projects"].map((item) => (
               <button
                 key={item}
                 onClick={() => scrollTo(item.toLowerCase())}
@@ -171,8 +178,8 @@ export default function Portfolio() {
       >
         <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <div className="inline-block px-3 py-1 border border-yellow-500/50 rounded-full text-yellow-400 text-xs font-mono bg-yellow-500/10">
-              SYSTEM_ONLINE_
+            <div className="inline-block px-3 py-1 border border-green-500/50 rounded-full text-green-400 text-xs font-mono bg-yellow-500/10">
+              OPEN_FOR_WORK
             </div>
             <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight">
               Hello, I'm <br />
@@ -188,9 +195,27 @@ export default function Portfolio() {
             </p>
 
             <div className="flex gap-4 pt-4">
-              <SocialBtn icon={<Github />} href="#" />
-              <SocialBtn icon={<Linkedin />} href="#" />
-              <SocialBtn icon={<Mail />} href="#" />
+              <SocialBtn
+                icon={<Github />}
+                href="https://github.com/soufianbouazzaoui03"
+              />
+              <SocialBtn
+                icon={<Linkedin />}
+                href="https://www.linkedin.com/in/soufiane-el-bouazzaoui/"
+              />
+              <SocialBtn
+                icon={<Mail />}
+                href="mailto:soufianbouazzaoui96@gmail.com"
+              />
+              <a
+                href="/Soufiane_elBouazzaoui_Resume.pdf"
+                download
+                className="p-3 border border-slate-800 rounded-full text-slate-400 hover:text-yellow-400 hover:border-yellow-400 transition-all hover:scale-110 bg-slate-950 flex items-center gap-2"
+                title="Download CV"
+              >
+                <Download size={18} />
+                <span className="hidden md:inline">CV</span>
+              </a>
             </div>
           </div>
 
@@ -319,14 +344,27 @@ export default function Portfolio() {
                       <Code2 size={24} />
                     </div>
                     <div className="flex gap-3 text-slate-500">
-                      <Github
+                      {/* GitHub icon links to project.link if it's a valid GitHub URL */}
+                      {project.link && project.link.startsWith("http") ? (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-white"
+                          title="View on GitHub"
+                        >
+                          <Github size={20} />
+                        </a>
+                      ) : (
+                        <Github
+                          size={20}
+                          className="opacity-50 cursor-not-allowed"
+                        />
+                      )}
+                      {/* <ExternalLink
                         size={20}
                         className="hover:text-white cursor-pointer"
-                      />
-                      <ExternalLink
-                        size={20}
-                        className="hover:text-white cursor-pointer"
-                      />
+                      /> */}
                     </div>
                   </div>
 
@@ -355,13 +393,11 @@ export default function Portfolio() {
         </div>
       </section>
 
-      
-
       {/* Footer */}
       <footer className="py-8 text-center text-slate-600 text-sm border-t border-slate-900">
         <p>Built with Next.js, Tailwind & Caffeine</p>
         <p className="font-mono mt-2 text-xs">
-          © {new Date().getFullYear()} {DATA.name}. All systems operational.
+          © {new Date().getFullYear()} {DATA.name}. full stack developer & AI student.
         </p>
       </footer>
     </div>
